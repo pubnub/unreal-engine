@@ -7,6 +7,7 @@
 #include "FunctionLibraries/PubnubInternalUtilities.h"
 #include "PubnubSubsystem.h"
 #include "PubNub.h"
+#include "UObject/Package.h"
 
 namespace
 {
