@@ -6,9 +6,9 @@
 #define PUBNUB_CONFIG_H
 
 #define PUBNUB_SDK_VERSION_MAJOR 1
-#define PUBNUB_SDK_VERSION_MINOR 1
+#define PUBNUB_SDK_VERSION_MINOR 2
 #define PUBNUB_SDK_VERSION_PATCH 0
-#define PUBNUB_SDK_VERSION       "1.1.0"
+#define PUBNUB_SDK_VERSION       "1.2.0"
 
 /**
  * @brief Platform identifier injected at configure time.

@@ -49,11 +49,9 @@ void ASample_Crypto::SetCryptoModuleSample()
 	// snippet.show
 	
 	// Crypto is assigned on FPubnubConfig before the client is created.
-	UPubnubAesCryptor* AesCryptor = NewObject<UPubnubAesCryptor>(this);
-	AesCryptor->SetCipherKey("enigma");
-
+	// Encrypts with AES-CBC. Decrypts AES-CBC, legacy, and AES-GCM payloads that use this cipher key.
 	UPubnubCryptoModule* CryptoModule = NewObject<UPubnubCryptoModule>(this);
-	CryptoModule->InitCryptoModule(AesCryptor, {});
+	CryptoModule->InitAesCbcCryptoModule(TEXT("enigma"));
 
 	UGameInstance* GameInstance = UGameplayStatics::GetGameInstance(this);
 	UPubnubSubsystem* PubnubSubsystem = GameInstance->GetSubsystem<UPubnubSubsystem>();
