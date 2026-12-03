@@ -22,6 +22,7 @@
 #   ./build_C_Core_Linux.sh --clean
 #   ./build_C_Core_Linux.sh --ccore-root /path/to/NewC-Core --openssl-root /path/to/OpenSSL/1.1.1t
 
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

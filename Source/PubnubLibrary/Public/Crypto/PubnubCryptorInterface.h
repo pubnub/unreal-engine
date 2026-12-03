@@ -12,9 +12,9 @@
  *
  * Encrypt returns Base64 ciphertext and optional Base64 metadata (for AES-CBC, the 16-byte IV).
  * Decrypt reverses Encrypt. Return an empty string on failure.
- * GetIdentifier must return a stable 4-byte id. AES-CBC uses "ACRH". Legacy uses {0,0,0,0}.
+ * GetIdentifier must return a stable 4-byte id. AES-CBC uses "ACRH". Legacy uses {0,0,0,0}. AES-GCM uses "ACGM".
  *
- * UPubnubCryptoModule currently accepts only UPubnubAesCryptor and UPubnubLegacyCryptor.
+ * UPubnubCryptoModule accepts UPubnubAesCryptor, UPubnubLegacyCryptor, and UPubnubGcmCryptor.
  * Custom implementations of this interface stay source-compatible, but cannot be registered.
  */
 UINTERFACE(Blueprintable)
@@ -35,6 +35,7 @@ public:
 	/**
 	 * Encrypt plaintext (UTF-8) to Base64 ciphertext.
 	 * Metadata is Base64 and may be empty (legacy). AES-CBC returns a 16-byte IV here.
+	 * AES-GCM uses a 12-byte nonce as metadata. AES-GCM encryption is not available.
 	 */
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category="Pubnub|Crypto")
 	FPubnubEncryptedData Encrypt(const FString& Data);

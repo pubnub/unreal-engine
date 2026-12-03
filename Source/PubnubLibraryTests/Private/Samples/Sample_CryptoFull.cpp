@@ -5,7 +5,6 @@
 #include "Samples/Sample_CryptoFull.h"
 #include "Kismet/GameplayStatics.h"
 #include "Engine/GameInstance.h"
-#include "Crypto/PubnubAesCryptor.h"
 #include "Crypto/PubnubCryptoModule.h"
 #include "PubnubSubsystem.h"
 #include "PubnubClient.h"
@@ -31,11 +30,9 @@ void ASample_CryptoFull::RunCryptoFullExample()
 	Config.SubscribeKey = TEXT("demo"); //replace with your Subscribe Key from Admin Portal
 	Config.UserID = TEXT("Player_001");
 
-	// Crypto is fixed when the client is created. It encrypts published messages and decrypts received and history messages.
-	UPubnubAesCryptor* AesCryptor = NewObject<UPubnubAesCryptor>(this);
-	AesCryptor->SetCipherKey("enigma");
+	// Crypto is fixed when the client is created. It encrypts published messages with AES-CBC and decrypts AES-CBC, legacy, and AES-GCM messages that use this cipher key.
 	UPubnubCryptoModule* CryptoModule = NewObject<UPubnubCryptoModule>(this);
-	CryptoModule->InitCryptoModule(AesCryptor, {});
+	CryptoModule->InitAesCbcCryptoModule(TEXT("enigma"));
 	Config.CryptoModule = CryptoModule;
 	PubnubClient = PubnubSubsystem->CreatePubnubClient(Config);
 
