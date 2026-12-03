@@ -3,6 +3,11 @@ schema: 1
 version: 3.1.0
 scm: github.com/pubnub/unreal-engine
 changelog:
+  - date: 2026-12-03
+    version: 3.1.0
+    changes:
+      - type: feature
+        text: "The crypto module now decrypts AES-256-GCM messages written with the same cipher key, including messages already in history. New messages are still encrypted with AES-CBC or the legacy cryptor."
   - date: 2026-11-04
     version: 3.0.0
     changes:
